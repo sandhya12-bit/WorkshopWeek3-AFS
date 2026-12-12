@@ -7,6 +7,8 @@
 
     <a href="{{ route('courses.create') }}">Create Course</a>
 
+    <x-searchbar id="search" placeholder="Search courses..." />
+
     <table border="1" cellpadding="10">
         <thead>
             <tr>
@@ -32,15 +34,9 @@
                         <a href="{{ route('courses.show', $course) }}">View</a>
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
 
-                        <form
-                            action="{{ route('courses.destroy', $course) }}"
-                            method="POST"
-                            style="display:inline"
-                        >
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Delete</button>
-                        </form>
+                        <button type="button" data-id="{{ $course->id }}" onclick="openDeleteModal(this)">
+                            Delete
+                        </button>
                     </td>
                 </tr>
             @empty
@@ -50,4 +46,10 @@
             @endforelse
         </tbody>
     </table>
+
+    <x-modal id="course-modal" />
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/courses.js') }}"></script>
+@endpush

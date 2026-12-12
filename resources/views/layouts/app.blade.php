@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>@yield('title', 'Training Institute')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
         :root {
             --blue: #4a6aa8;
@@ -146,5 +147,7 @@
 
         @yield('content')
     </div>
+
+    @stack('scripts')
 </body>
 </html>
