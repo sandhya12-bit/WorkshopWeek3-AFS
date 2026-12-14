@@ -2,6 +2,7 @@
 <html>
 <head>
     <title>@yield('title', 'Training Institute')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
         :root {
             --blue: #4a6aa8;
@@ -67,6 +68,7 @@
         .container button, a[href$="/create"] { background: var(--blue); color: #fff !important; }
         .container button:hover, a[href$="/create"]:hover { background: var(--blue-dark); }
         a[href$="/create"] { margin-bottom: 4px; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
 
         /* Table */
         table {
@@ -117,6 +119,10 @@
         }
         label { font-weight: 600; font-size: 14px; }
 
+        /* Search box and pagination */
+        .form-group { margin-top: 16px; }
+        .pagination { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+
         /* Login / Register box */
         .card {
             max-width: 420px;
@@ -146,5 +152,7 @@
 
         @yield('content')
     </div>
+
+    @stack('scripts')
 </body>
 </html>
