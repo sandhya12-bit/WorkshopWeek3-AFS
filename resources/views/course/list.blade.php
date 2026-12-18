@@ -3,49 +3,21 @@
 @section('title', 'Courses')
 
 @section('content')
-    <h1>Courses</h1>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="mb-0">Courses</h1>
 
-    <a href="{{ route('courses.create') }}">Create Course</a>
+        <a href="{{ route('courses.create') }}" class="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Create Course</a>
+    </div>
 
     <x-searchbar id="search" placeholder="Search courses..." />
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($courses as $course)
-                <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>{{ number_format($course->fee, 2) }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
-
-                        <button type="button" data-id="{{ $course->id }}" onclick="openDeleteModal(this)">
-                            Delete
-                        </button>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7">No courses found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div id="course-results" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        @forelse($courses as $course)
+            <x-course-card :course="$course" />
+        @empty
+            <p class="col-span-full rounded-lg bg-white p-8 text-center text-gray-500 shadow-sm">No courses found.</p>
+        @endforelse
+    </div>
 
     <x-modal id="course-modal" />
 @endsection

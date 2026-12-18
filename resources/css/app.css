@@ -7,3 +7,55 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Default look for plain HTML elements (forms, tables, buttons)
+   used on pages that are not converted to Tailwind classes yet. */
+@layer base {
+    h1 {
+        @apply mb-4 text-2xl font-bold text-gray-900;
+    }
+
+    label {
+        @apply text-sm font-semibold text-gray-700;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']),
+    select,
+    textarea {
+        @apply mt-1 block w-full max-w-md rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200;
+    }
+
+    button {
+        @apply cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    td button {
+        @apply bg-red-600 px-3 py-1.5 hover:bg-red-700;
+    }
+
+    main a:not([class]) {
+        @apply font-medium text-blue-600 hover:underline;
+    }
+
+    table {
+        @apply mt-4 w-full overflow-hidden rounded-lg bg-white text-left shadow-sm;
+    }
+
+    th {
+        @apply bg-blue-50 px-4 py-3 text-sm font-semibold text-gray-700;
+    }
+
+    td {
+        @apply border-t border-gray-100 px-4 py-3 text-sm;
+    }
+}
+
+@layer components {
+    .card {
+        @apply mx-auto mt-8 max-w-md rounded-xl bg-white p-8 shadow-sm;
+    }
+
+    .error {
+        @apply mb-3 text-sm text-red-700;
+    }
+}
