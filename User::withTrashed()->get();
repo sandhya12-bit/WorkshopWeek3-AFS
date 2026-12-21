@@ -1,0 +1,37 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8715
+    [34mall[39m: [
+      [34;4mApp\Models\User[39;24m {#8717
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: [32m"[39m[32mAdmin[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32madmin@example.com[39m[32m"[39m,
+        [34memail_verified_at[39m: [36mnull[39m,
+        #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32me7/kOgHPpBVzC46OJkipyeKFJPGl/nbTLT3hPvWvNDHwT6JCOZq3i[39m[32m"[39m,
+        [34mrole[39m: [32m"[39m[32madmin[39m[32m"[39m,
+        #[33mremember_token[39m: [36mnull[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-12-14 02:37:57[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-12-14 02:37:57[39m[32m"[39m,
+      },
+      [34;4mApp\Models\User[39;24m {#8716
+        [34mid[39m: [35m2[39m,
+        [34mname[39m: [32m"[39m[32mSandhya khatri[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32mKhatri.sandhya2007@gmail.com[39m[32m"[39m,
+        [34memail_verified_at[39m: [36mnull[39m,
+        #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32m7AhN6K4MTAPXtbaa9OLLNeGrdlTm3VQayGxchEgQ40jrOC1ixXfmW[39m[32m"[39m,
+        [34mrole[39m: [32m"[39m[32muser[39m[32m"[39m,
+        #[33mremember_token[39m: [36mnull[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-12-14 02:59:56[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-12-14 02:59:56[39m[32m"[39m,
+      },
+      [34;4mApp\Models\User[39;24m {#8719
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mSandhya khatri[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32msandhya@gmail.com[39m[32m"[39m,
+        [34memail_verified_at[39m: [36mnull[39m,
+        #[33mpassword[39m: [32m"[39m\$[32m2y[39m\$[32m12[39m\$[32mCPp2ve0Pxor3TcTMiMM/g.3UGZkCgG/sa1L7j1bTfR4zvDDOOmqjS[39m[32m"[39m,
+        [34mrole[39m: [32m"[39m[32muser[39m[32m"[39m,
+        #[33mremember_token[39m: [36mnull[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-12-17 16:35:06[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-12-17 16:35:06[39m[32m"[39m,
+      },
+    ],
+  }

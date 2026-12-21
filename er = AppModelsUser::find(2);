@@ -1,0 +1,19 @@
+[90m= [39m[34;4mIlluminate\Support\Collection[39;24m {#8291
+    [34mall[39m: [
+      {#8290
+        +"[1mid[22m": [35m1[39m,
+        +"[1mname[22m": [32m"[39m[32mAdmin[39m[32m"[39m,
+        +"[1memail[22m": [32m"[39m[32madmin@example.com[39m[32m"[39m,
+      },
+      {#8287
+        +"[1mid[22m": [35m2[39m,
+        +"[1mname[22m": [32m"[39m[32mSandhya khatri[39m[32m"[39m,
+        +"[1memail[22m": [32m"[39m[32mKhatri.sandhya2007@gmail.com[39m[32m"[39m,
+      },
+      {#8286
+        +"[1mid[22m": [35m3[39m,
+        +"[1mname[22m": [32m"[39m[32mSandhya khatri[39m[32m"[39m,
+        +"[1memail[22m": [32m"[39m[32msandhya@gmail.com[39m[32m"[39m,
+      },
+    ],
+  }
