@@ -3,42 +3,54 @@
 @section('title', 'Students')
 
 @section('content')
-    <h1>Students</h1>
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">Manage the students enrolled at the institute.</p>
+        </div>
 
-    <a href="{{ route('students.create') }}">Create Student</a>
-
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search students..."
-            autocomplete="off"
-        >
+        <a href="{{ route('students.create') }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700 md:w-auto">
+            Create Student
+        </a>
     </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="mt-6 rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" disabled>Previous</button>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search students..."
+                autocomplete="off"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-sm"
+            >
+        </div>
 
-        <span id="student-page">Page 1</span>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-gray-600">ID</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-gray-600">Name</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-gray-600">Email</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-gray-600">Phone</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left text-sm font-semibold text-gray-600">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
 
-        <button type="button" id="student-next">Next</button>
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 px-4 py-3">
+            <button type="button" id="student-previous" disabled class="inline-flex cursor-pointer items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50">Previous</button>
+
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+
+            <button type="button" id="student-next" class="inline-flex cursor-pointer items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50">Next</button>
+        </div>
     </div>
 @endsection
 
@@ -52,6 +64,11 @@
     let lastStudentPage = 1;
     let studentController = null;
     let studentSearchTimeout;
+
+    // Tailwind classes used for rows built by JavaScript
+    const cellClass = 'whitespace-nowrap px-4 py-3 text-gray-700';
+    const actionSecondary = 'inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-100';
+    const actionDanger = 'inline-flex cursor-pointer items-center rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-red-700';
 
     // Prevent XSS, since student data is user-provided
     function escapeHtml(value) {
@@ -103,7 +120,7 @@
             console.error(error);
             studentTableBody.innerHTML = `
                 <tr>
-                    <td colspan="5">Something went wrong. Please try again.</td>
+                    <td colspan="5" class="px-4 py-6 text-center text-sm text-red-600">Something went wrong. Please try again.</td>
                 </tr>
             `;
         }
@@ -113,7 +130,7 @@
         if (data.students.length === 0) {
             return `
                 <tr>
-                    <td colspan="5">No students found.</td>
+                    <td colspan="5" class="px-4 py-6 text-center text-sm text-gray-500">No students found.</td>
                 </tr>
             `;
         }
@@ -126,25 +143,27 @@
 
         data.students.forEach(student => {
             studentTableRows += `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
-                        <a href="/students/${student.id}/edit">Edit</a>
+                <tr class="hover:bg-gray-50">
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-500">${student.id}</td>
+                    <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="${cellClass}">${escapeHtml(student.email)}</td>
+                    <td class="${cellClass}">${escapeHtml(student.phone)}</td>
+                    <td class="px-4 py-3">
+                        <div class="flex items-center gap-2 whitespace-nowrap">
+                            <a href="/students/${student.id}" class="${actionSecondary}">View</a>
+                            <a href="/students/${student.id}/edit" class="${actionSecondary}">Edit</a>
 
-                        <form
-                            action="/students/${student.id}"
-                            method="POST"
-                            style="display:inline"
-                            onsubmit="return confirm('Are you sure you want to delete this record?')"
-                        >
-                            <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
-                            <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit">Delete</button>
-                        </form>
+                            <form
+                                action="/students/${student.id}"
+                                method="POST"
+                                class="inline-block"
+                                onsubmit="return confirm('Are you sure you want to delete this record?')"
+                            >
+                                <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit" class="${actionDanger}">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             `;
